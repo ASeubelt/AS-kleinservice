@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AS Kleinservice – Andreas Seubelt</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green-dark: #2d6a1f;
+      --green-mid: #4a8c33;
+      --green-light: #6ab04c;
+      --gray-text: #3a3a3a;
+      --gray-mid: #5f5e5a;
+      --gray-light: #f4f4f2;
+      --white: #ffffff;
+    }
+    body { font-family: 'Source Sans 3', sans-serif; color: var(--gray-text); background: var(--white); }
+    .wrap { max-width: 960px; margin: 0 auto; }
+
+    /* NAV */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 2rem; background: var(--white);
+      border-bottom: 0.5px solid #e0e0da; position: sticky; top: 0; z-index: 99;
+    }
+    nav img { height: 52px; object-fit: contain; }
+    nav .navlinks { display: flex; gap: 2rem; font-size: 14px; }
+    nav .navlinks a { color: var(--gray-mid); text-decoration: none; letter-spacing: 0.03em; }
+    nav .navlinks a:hover { color: var(--green-dark); }
+    nav .cta-nav {
+      background: var(--green-dark); color: #fff; font-size: 13px; font-weight: 600;
+      padding: 0.45rem 1.1rem; border-radius: 6px; text-decoration: none;
+    }
+    nav .cta-nav:hover { background: var(--green-mid); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(160deg, #eaf3de 0%, #f7faf4 55%, #fff 100%);
+      padding: 5rem 2rem 4.5rem; text-align: center; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -60px; right: -80px;
+      width: 340px; height: 340px; border-radius: 50%;
+      background: radial-gradient(circle, #c0dd9740 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700;
+      color: var(--green-dark); line-height: 1.2; margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.15rem; color: var(--gray-mid); max-width: 580px; margin: 0 auto 2.2rem;
+      line-height: 1.75; font-weight: 300;
+    }
+    .hero .cta-btn {
+      display: inline-block; background: var(--green-dark); color: #fff;
+      font-size: 1rem; font-weight: 600; padding: 0.9rem 2.2rem; border-radius: 8px;
+      text-decoration: none; margin-right: 12px;
+    }
+    .hero .cta-btn:hover { background: var(--green-mid); }
+    .hero .cta-sec {
+      display: inline-block; color: var(--green-dark); font-size: 1rem;
+      font-weight: 600; padding: 0.9rem 1.5rem; border-radius: 8px;
+      border: 1.5px solid var(--green-dark); text-decoration: none;
+    }
+    .hero .cta-sec:hover { background: #eaf3de; }
+
+    /* SECTIONS */
+    section { padding: 4rem 2rem; }
+    section:nth-of-type(even) { background: var(--gray-light); }
+    .section-label {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--green-mid); margin-bottom: 0.4rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 700;
+      color: var(--gray-text); margin-bottom: 0.6rem;
+    }
+    .section-sub { font-size: 1rem; color: var(--gray-mid); max-width: 560px; line-height: 1.75; margin-bottom: 2.5rem; }
+
+    /* SERVICES */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px;
+    }
+    .service-card {
+      background: var(--white); border-radius: 12px; border: 0.5px solid #d3d1c7;
+      padding: 1.4rem 1.2rem; display: flex; flex-direction: column; gap: 10px;
+    }
+    .service-card.featured { border: 2px solid #3b6d11; background: #f7faf4; }
+    .service-card .icon {
+      width: 44px; height: 44px; border-radius: 10px; background: #eaf3de;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--green-dark); font-size: 22px;
+    }
+    .service-card.featured .icon { background: #c0dd97; }
+    .service-card h3 { font-size: 15px; font-weight: 600; color: var(--gray-text); }
+    .service-card p { font-size: 13px; color: var(--gray-mid); line-height: 1.65; }
+    .pill-green {
+      display: inline-block; background: #eaf3de; color: var(--green-dark);
+      font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 20px; margin-top: 4px;
+    }
+    .pill-featured {
+      display: inline-block; background: #c0dd97; color: var(--green-dark);
+      font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 20px; margin-top: 4px;
+    }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .about-text .item { display: flex; gap: 12px; margin-bottom: 1.2rem; align-items: flex-start; }
+    .about-text .item .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--green-light);
+      margin-top: 7px; flex-shrink: 0;
+    }
+    .about-text .item p { font-size: 14px; color: var(--gray-mid); line-height: 1.75; }
+    .about-badge { background: #eaf3de; border-radius: 12px; padding: 2rem 1.5rem; text-align: center; }
+    .about-badge .big { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: var(--green-dark); }
+    .about-badge .label { font-size: 13px; color: var(--gray-mid); margin-top: 4px; }
+
+    /* KOOPERATION */
+    .koop-section { padding: 4rem 2rem; background: var(--green-dark); }
+    .koop-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; max-width: 960px; margin: 0 auto; }
+    .koop-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #97c459; margin-bottom: 0.5rem; }
+    .koop-inner h2 {
+      font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700;
+      color: #fff; margin-bottom: 0.8rem; line-height: 1.25;
+    }
+    .koop-inner p { font-size: 14px; color: #c0dd97; line-height: 1.8; }
+    .koop-card {
+      background: rgba(255,255,255,0.08); border-radius: 14px; border: 1px solid rgba(255,255,255,0.15);
+      padding: 1.8rem 1.6rem;
+    }
+    .koop-name { font-size: 17px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .koop-sub { font-size: 13px; color: #97c459; margin-bottom: 1.2rem; }
+    .koop-items { list-style: none; margin-bottom: 1.4rem; }
+    .koop-items li {
+      font-size: 13px; color: #c0dd97; padding: 5px 0;
+      display: flex; align-items: center; gap: 8px;
+      border-bottom: 0.5px solid rgba(255,255,255,0.08);
+    }
+    .koop-items li:last-child { border-bottom: none; }
+    .koop-items li i { color: #6ab04c; font-size: 15px; }
+    .koop-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; color: var(--green-dark); font-size: 14px; font-weight: 600;
+      padding: 0.65rem 1.3rem; border-radius: 8px; text-decoration: none; width: 100%;
+      justify-content: center;
+    }
+    .koop-cta:hover { background: #eaf3de; }
+
+    /* CONTACT */
+    .contact-card {
+      background: var(--white); border-radius: 12px; border: 0.5px solid #d3d1c7; padding: 1.8rem; max-width: 440px;
+    }
+    .contact-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 1.2rem; }
+    .contact-row { display: flex; align-items: center; gap: 12px; margin-bottom: 0.9rem; }
+    .contact-row i { font-size: 18px; color: var(--green-dark); width: 22px; }
+    .contact-row span { font-size: 14px; color: var(--gray-mid); }
+    .contact-row a { font-size: 14px; color: var(--green-dark); text-decoration: none; }
+
+    /* LEGAL */
+    .legal-section { padding: 4rem 2rem; background: var(--gray-light); }
+    .legal-box {
+      background: var(--white); border-radius: 12px; border: 0.5px solid #d3d1c7;
+      padding: 2rem; max-width: 700px; margin-bottom: 2rem;
+    }
+    .legal-box h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 1.2rem; }
+    .legal-box h3 { font-size: 13px; font-weight: 600; color: var(--green-dark); margin: 1.3rem 0 0.4rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .legal-box p { font-size: 13px; color: var(--gray-mid); line-height: 1.85; }
+    .legal-box a { color: var(--green-dark); text-decoration: none; }
+    .legal-note {
+      font-size: 12px; color: var(--gray-mid); background: #fff8e1;
+      border-left: 3px solid #ef9f27; padding: 0.7rem 1rem;
+      border-radius: 0 6px 6px 0; margin-top: 1.2rem;
+    }
+
+    /* FOOTER */
+    footer { background: var(--gray-text); color: #c8c7c0; padding: 2rem 2rem 1.5rem; font-size: 13px; }
+    footer .foot-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; max-width: 960px; margin: 0 auto; }
+    footer a { color: #97c459; text-decoration: none; }
+    footer .foot-links { font-size: 12px; opacity: 0.75; }
+
+    /* RESPONSIVE */
+    @media (max-width: 680px) {
+      nav .navlinks { display: none; }
+      .hero h1 { font-size: 2rem; }
+      .about-grid, .koop-inner { grid-template-columns: 1fr; }
+      .hero .cta-sec { margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <img src="LOGO.png" alt="AS Kleinservice Logo">
+    <div class="navlinks">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#ueber-mich">Über mich</a>
+      <a href="#hausverwaltung">Hausverwaltung</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+    <a href="tel:017647355696" class="cta-nav"><i class="ti ti-phone"></i> Jetzt anrufen</a>
+  </nav>
+</div>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Ihr zuverlässiger Hausmeisterservice in der Region</h1>
+    <p>Von der fachgerechten Instandhaltung bis zur kompletten Renovierung: Andreas Seubelt kümmert sich zuverlässig und kompetent um Ihre Immobilie.</p>
+    <a href="tel:017647355696" class="cta-btn"><i class="ti ti-phone"></i> Jetzt anrufen</a>
+    <a href="mailto:AS-Kleinservice@web.de" class="cta-sec">E-Mail schreiben</a>
+  </div>
+</div>
+
+<section id="leistungen">
+  <div class="wrap">
+    <div class="section-label">Was ich für Sie tue</div>
+    <div class="section-title">Leistungen</div>
+    <p class="section-sub">Ich übernehme alle klassischen Hausmeistertätigkeiten und darüber hinaus. Kleinere Renovierungen und sonstige Arbeiten auf Anfrage.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon"><i class="ti ti-tool"></i></div>
+        <h3>Instandhaltung &amp; Wartung</h3>
+        <p>Regelmäßige Objektbegehungen, Zustandskontrolle sowie Durchführung laufender Instandhaltungsmaßnahmen zur Werterhaltung Ihrer Immobilie.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="ti ti-brush"></i></div>
+        <h3>Wohnungsrenovierung</h3>
+        <p>Malerarbeiten, Tapezieren, Bodenbeläge verlegen und Wandausbesserungen nach Mieterauszug oder vor Neuvermietung.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="ti ti-leaf"></i></div>
+        <h3>Garten &amp; Außenbereich</h3>
+        <p>Rasenpflege, Gehölzschnitt, Laubbeseitigung, Gehwegreinigung und Winterdienst nach Bedarf oder im Dauerauftrag.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="ti ti-building"></i></div>
+        <h3>Gebäudepflege</h3>
+        <p>Reinigung und Pflege von Treppenhäusern, Gemeinschaftsflächen sowie Leuchtmittelwechsel und Sichtprüfungen.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="ti ti-package"></i></div>
+        <h3>Montage &amp; Entsorgung</h3>
+        <p>Fachgerechte Möbelmontage, Installation von Einrichtungsgegenständen sowie bedarfsgerechte Entrümpelung und Entsorgung.</p>
+      </div>
+      <div class="service-card featured">
+        <div class="icon"><i class="ti ti-key"></i></div>
+        <h3>Service für Immobilieninvestoren</h3>
+        <p>Professionelle Durchführung von Wohnungsbesichtigungen und Übergaben im Auftrag. Ich vertrete Sie vor Ort zuverlässig: von der Schlüsselübergabe über die Protokollaufnahme bis hin zu weiteren objektbezogenen Tätigkeiten nach Absprache.</p>
+        <span class="pill-featured">Ideal für Investoren</span>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="ti ti-list-check"></i></div>
+        <h3>Weitere Leistungen</h3>
+        <p>Individuelle Anfragen sind willkommen. Was Sie benötigen, klären wir gemeinsam und unkompliziert.</p>
+        <span class="pill-green">Auf Anfrage</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ueber-mich">
+  <div class="wrap">
+    <div class="section-label">Wer steckt dahinter</div>
+    <div class="section-title">Über mich</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="item"><div class="dot"></div><p><strong>Andreas Seubelt</strong>, Jahrgang 1996, aus Großhabersdorf. Ausgebildeter Mechatroniker, IHK-Elektrotechnikmeister und erfahren in Bauleitung sowie Projektmanagement.</p></div>
+        <div class="item"><div class="dot"></div><p>Als Eigentümer eines Mehrfamilienhauses führe ich Renovierungsarbeiten regelmäßig selbst durch und kenne die Anforderungen an eine gepflegte Immobilie aus erster Hand.</p></div>
+        <div class="item"><div class="dot"></div><p>Durch meine Tätigkeit als Bauleiter und Regionalleiter bringe ich Erfahrung in Koordination, Qualitätssicherung und direkter Kundenkommunikation mit.</p></div>
+        <div class="item"><div class="dot"></div><p>Kein Callcenter, kein Zwischenhändler. Sie haben immer direkten Kontakt mit dem Fachmann.</p></div>
+      </div>
+      <div>
+        <div class="about-badge">
+          <div class="big">10+</div>
+          <div class="label">Jahre Berufserfahrung<br>in Elektro, Bau &amp; Technik</div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;">
+          <div class="about-badge" style="padding: 1.2rem 1rem;">
+            <div style="font-size: 1.8rem; font-family: 'Playfair Display', serif; font-weight: 700; color: var(--green-dark);">IHK</div>
+            <div class="label">Meisterbrief<br>Elektrotechnik</div>
+          </div>
+          <div class="about-badge" style="padding: 1.2rem 1rem;">
+            <div style="font-size: 1.4rem; font-family: 'Playfair Display', serif; font-weight: 700; color: var(--green-dark);">Direkt &amp;<br>persönlich</div>
+            <div class="label">Immer Ihr<br>Ansprechpartner</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="koop-section" id="hausverwaltung">
+  <div class="koop-inner">
+    <div>
+      <div class="koop-label">Kooperation</div>
+      <h2>Digitale Hausverwaltung aus einer Hand</h2>
+      <p>In Zusammenarbeit mit <strong style="color:#fff;">Leoni Hohenhaus</strong> von VA Hausverwaltung biete ich Ihnen neben dem klassischen Hausmeisterservice auch eine professionelle digitale Hausverwaltung an. So haben Sie alles rund um Ihre Immobilie bei einem eingespielten Team.</p>
+      <p style="margin-top:0.8rem;">Ob Mieterkorrespondenz, Betriebskostenabrechnungen oder laufende Objektbetreuung: Wir koordinieren uns direkt für Sie.</p>
+    </div>
+    <div class="koop-card">
+      <div class="koop-name">Leoni Hohenhaus</div>
+      <div class="koop-sub">VA Hausverwaltung &mdash; Digitale Hausverwaltung</div>
+      <ul class="koop-items">
+        <li><i class="ti ti-check"></i> Digitale Mieter- und Objektverwaltung</li>
+        <li><i class="ti ti-check"></i> Betriebskostenabrechnungen</li>
+        <li><i class="ti ti-check"></i> Mieterkorrespondenz &amp; Kommunikation</li>
+        <li><i class="ti ti-check"></i> Enge Zusammenarbeit mit AS Kleinservice</li>
+      </ul>
+      <a href="https://va-hausverwaltung.de" class="koop-cta" target="_blank" rel="noopener">
+        <i class="ti ti-external-link"></i> Zur Website von VA Hausverwaltung
+      </a>
+    </div>
+  </div>
+</div>
+
+<section id="kontakt">
+  <div class="wrap">
+    <div class="section-label">So erreichen Sie mich</div>
+    <div class="section-title">Kontakt</div>
+    <p class="section-sub">Beschreiben Sie kurz Ihr Anliegen und ich melde mich schnellstmöglich bei Ihnen.</p>
+    <div class="contact-card">
+      <h3>Direktkontakt</h3>
+      <div class="contact-row"><i class="ti ti-phone"></i><a href="tel:017647355696">0176 47355696</a></div>
+      <div class="contact-row"><i class="ti ti-mail"></i><a href="mailto:AS-Kleinservice@web.de">AS-Kleinservice@web.de</a></div>
+      <div class="contact-row"><i class="ti ti-map-pin"></i><span>Kleeweg 9, 90613 Großhabersdorf</span></div>
+      <div class="contact-row"><i class="ti ti-clock"></i><span>Mo bis Fr, 8:00 bis 18:00 Uhr</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="legal-section" id="impressum">
+  <div class="wrap">
+    <div class="section-label">Rechtliches</div>
+    <div class="section-title" style="margin-bottom:1.5rem;">Impressum &amp; Datenschutz</div>
+
+    <div class="legal-box">
+      <h2>Impressum</h2>
+      <h3>Angaben gemäß § 5 TMG</h3>
+      <p>Andreas Seubelt<br>AS Kleinservice<br>Kleeweg 9<br>90613 Großhabersdorf</p>
+      <h3>Kontakt</h3>
+      <p>Telefon: <a href="tel:017647355696">0176 47355696</a><br>E-Mail: <a href="mailto:AS-Kleinservice@web.de">AS-Kleinservice@web.de</a></p>
+      <h3>Kleinunternehmerregelung</h3>
+      <p>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet und ausgewiesen.</p>
+      <h3>Haftung für Inhalte</h3>
+      <p>Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität kann jedoch keine Gewähr übernommen werden.</p>
+      <h3>Haftung für Links</h3>
+      <p>Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte kein Einfluss besteht. Für die Inhalte verlinkter Seiten ist stets der jeweilige Anbieter verantwortlich.</p>
+      <h3>Urheberrecht</h3>
+      <p>Die durch den Seitenbetreiber erstellten Inhalte unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung oder Verbreitung bedürfen der schriftlichen Zustimmung des Autors.</p>
+      <div class="legal-note">Bitte Steuernummer oder USt-IdNr. ergänzen, sobald verfügbar.</div>
+    </div>
+
+    <div class="legal-box">
+      <h2>Datenschutzerklärung</h2>
+      <h3>1. Verantwortlicher</h3>
+      <p>Andreas Seubelt, AS Kleinservice, Kleeweg 9, 90613 Großhabersdorf<br>
+      E-Mail: <a href="mailto:AS-Kleinservice@web.de">AS-Kleinservice@web.de</a><br>
+      Telefon: 0176 47355696</p>
+      <h3>2. Erhebung und Speicherung personenbezogener Daten</h3>
+      <p>Beim Besuch dieser Website werden durch den Hosting-Anbieter automatisch Informationen in Server-Log-Dateien gespeichert, die Ihr Browser übermittelt. Dies sind: Browsertyp und -version, Betriebssystem, Referrer-URL, Hostname, Uhrzeit der Anfrage sowie IP-Adresse. Diese Daten sind nicht bestimmten Personen zuordenbar und werden nicht mit anderen Datenquellen zusammengeführt.</p>
+      <h3>3. Kontaktaufnahme per E-Mail oder Telefon</h3>
+      <p>Wenn Sie per E-Mail oder Telefon Kontakt aufnehmen, werden die übermittelten Daten zur Bearbeitung Ihrer Anfrage gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertragsanbahnung) bzw. Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse). Die Daten werden gelöscht, sobald der Zweck der Speicherung entfällt und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+      <h3>4. Keine Weitergabe an Dritte</h3>
+      <p>Ihre personenbezogenen Daten werden nicht an Dritte weitergegeben, es sei denn, dies ist zur Vertragserfüllung erforderlich oder gesetzlich vorgeschrieben.</p>
+      <h3>5. Ihre Rechte</h3>
+      <p>Sie haben gemäß DSGVO das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) sowie Widerspruch (Art. 21). Zur Ausübung dieser Rechte wenden Sie sich an: <a href="mailto:AS-Kleinservice@web.de">AS-Kleinservice@web.de</a></p>
+      <h3>6. Beschwerderecht</h3>
+      <p>Sie haben das Recht, sich bei der zuständigen Aufsichtsbehörde zu beschweren. Zuständig für Bayern ist das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), Promenade 27, 91522 Ansbach.</p>
+      <h3>7. Keine Cookies, kein Tracking</h3>
+      <p>Diese Website verwendet keine Cookies und setzt kein Analyse- oder Tracking-Tool ein. Es werden keine Nutzerdaten zu Werbezwecken erhoben oder verarbeitet.</p>
+      <h3>8. Aktualität dieser Erklärung</h3>
+      <p>Diese Datenschutzerklärung ist aktuell gültig und hat den Stand Mai 2026.</p>
+      <div class="legal-note">Hinweis: Solltest du zukünftig ein Kontaktformular, Google Analytics oder externe Dienste einbinden, muss diese Erklärung entsprechend ergänzt werden.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-top">
+    <div>
+      <strong style="color:#fff;">AS Kleinservice &mdash; Andreas Seubelt</strong><br>
+      Kleeweg 9, 90613 Großhabersdorf<br>
+      <a href="tel:017647355696">0176 47355696</a> &bull; <a href="mailto:AS-Kleinservice@web.de">AS-Kleinservice@web.de</a>
+    </div>
+    <div class="foot-links">
+      <a href="#impressum" style="color:#c8c7c0;">Impressum</a> &bull; <a href="#impressum" style="color:#c8c7c0;">Datenschutz</a><br><br>
+      Kooperation: <a href="https://va-hausverwaltung.de" target="_blank" rel="noopener">VA Hausverwaltung &mdash; Leoni Hohenhaus</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
